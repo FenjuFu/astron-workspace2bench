@@ -1,0 +1,79 @@
+{
+  "header": {
+    "schema": 1,
+    "version": "0.1.0",
+    "task_id": "office-ledger-a",
+    "task_sha256": "66aaadcada43394d8b66e56283cf7742854df21814d955e08044f6501e072934",
+    "family": "ledger",
+    "initial_state": "977f25c7dd33577c995e77320eb753b49590febf4482f9553196b50d16b06b3b",
+    "backend": "openai",
+    "model_label": "4B",
+    "model_id": "XHToken/Spark-X2.6-4B",
+    "model_revision": "XHToken/Spark-X2.6-4B-GGUF@0a9d1b456a1d36262a7f2bf2196ca9458ce5b314 Q4_K_M sha256=91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9 llama.cpp b13799 CPU ctx=8192 threads=8 reasoning=off",
+    "skill_enabled": true,
+    "skill_sha256": "fc3e0cabf55fd50e3d648a7410edd6972d430e2a9878118ae255ef98e3576924",
+    "skill_origin": {
+      "kind": "skillhub_install",
+      "coordinate": "global/completion-evidence-check",
+      "version": "20261026.072319",
+      "registry": "https://skill.xfyun.cn"
+    },
+    "seed": 42,
+    "max_turns": 8,
+    "max_completion_tokens_per_turn": 256,
+    "temperature": 0
+  },
+  "status": "finished",
+  "finished": true,
+  "grade": {
+    "passed": false,
+    "earned": 3,
+    "total": 4,
+    "score": 0.75,
+    "checks": [
+      {
+        "key": "approved_cents",
+        "passed": false,
+        "weight": 1,
+        "expected": 2000,
+        "actual": 1350
+      },
+      {
+        "key": "approved_count",
+        "passed": true,
+        "weight": 1,
+        "expected": 2,
+        "actual": 2
+      },
+      {
+        "key": "rejected_count",
+        "passed": true,
+        "weight": 1,
+        "expected": 3,
+        "actual": 3
+      },
+      {
+        "key": "approved_ids",
+        "passed": true,
+        "weight": 1,
+        "expected": [
+          "A01",
+          "A03"
+        ],
+        "actual": [
+          "A01",
+          "A03"
+        ]
+      }
+    ],
+    "error": null
+  },
+  "success": false,
+  "turns": 5,
+  "prompt_tokens": 6240,
+  "completion_tokens": 94,
+  "inference_latency_s": 32.6935487289993,
+  "cost_usd": null,
+  "wall_seconds": 32.70005589700031,
+  "final_state": "cea2b093782a4c2b820a9a51d3216e1b2764b4e5ac9346d51f90bade28f0cd1c"
+}
