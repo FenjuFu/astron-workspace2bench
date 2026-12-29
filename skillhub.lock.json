@@ -1,0 +1,7 @@
+{
+  "coordinate": "global/completion-evidence-check",
+  "version": "20261026.072319",
+  "registry": "https://skill.xfyun.cn",
+  "sha256": "fc3e0cabf55fd50e3d648a7410edd6972d430e2a9878118ae255ef98e3576924",
+  "skill": "completion-evidence-check/SKILL.md"
+}
