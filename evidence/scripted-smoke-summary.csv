@@ -1,0 +1,5 @@
+backend,model_label,skill_enabled,runs,successes,success_rate,mean_score,provider_errors,mean_turns,mean_prompt_tokens,mean_completion_tokens,mean_inference_latency_s,mean_wall_seconds,mean_cost_usd
+scripted,1.7B,False,4,4,1.0,1.0,0,5.0,,,,0.000978999250492052,
+scripted,1.7B,True,4,4,1.0,1.0,0,5.0,,,,0.0011225049997847236,
+scripted,4B,False,4,4,1.0,1.0,0,5.0,,,,0.001519232499958889,
+scripted,4B,True,4,4,1.0,1.0,0,5.0,,,,0.0014713194998421386,
