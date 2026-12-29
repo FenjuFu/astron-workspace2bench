@@ -81,6 +81,25 @@ class TestBench(unittest.TestCase):
             self.assertNotIn("approved_cents\":2000",str(seen[0]))
             self.assertTrue(w.replay(self.task,self.root/"http"/"trace.jsonl")["verified"])
         finally: server.shutdown(); server.server_close(); thread.join()
+    def test_dataset_export_replay_gate(self):
+        w.pack([self.task], self.root/"tasks","test")
+        self.run_fixture()
+        w.export_dataset(self.root/"tasks",self.root/"run",self.root/"dataset.jsonl")
+        sample=json.loads((self.root/"dataset.jsonl").read_text())
+        self.assertEqual(sample["backend"],"scripted")
+        self.assertFalse(sample["training_eligible"])
+        self.assertNotIn("expected",sample)
+        self.assertTrue(sample["success"])
+    def test_native_spark_tag_adapter_is_bounded(self):
+        tag="<tool_call>read<arg_key>path</arg_key><arg_value>policy.txt</arg_value></tool_call>"
+        with self.assertRaises(ValueError): w.parse_action(tag,"json")
+        self.assertEqual(w.parse_action(tag,"spark-json-tags"),{"tool":"read","path":"policy.txt"})
+        work=w.Workspace(self.task,self.root/"tag")
+        self.assertTrue(work.execute(w.parse_action(tag,"spark-json-tags"))["ok"])
+        bad=tag.replace("policy.txt","../outside.txt")
+        self.assertFalse(work.execute(w.parse_action(bad,"spark-json-tags"))["ok"])
+        with self.assertRaises(ValueError): w.parse_action("<tool_call>exec</tool_call>","spark-json-tags")
+        with self.assertRaises(ValueError): w.parse_action(tag+tag,"spark-json-tags")
     def test_skill_file_and_custom_pack(self):
         text,sha=w.skill_file(w.ROOT/"skills/workspace-data-checks")
         self.assertEqual(sha,hashlib.sha256(text.encode()).hexdigest())
