@@ -1,0 +1,78 @@
+{
+  "header": {
+    "schema": 1,
+    "version": "0.1.1",
+    "task_id": "dev-release-a",
+    "task_sha256": "a4c0ac96fa5e67a4ad5fa28ceb2bb7d806657e57ad71dfef7b0b2050684a1fa1",
+    "family": "release",
+    "initial_state": "b156307783011cc4c612c9f2b64064ea1583f211ef1111c14f4a76c38b0293c7",
+    "backend": "openai",
+    "model_label": "4B",
+    "model_id": "XHToken/Spark-X2.6-4B",
+    "model_revision": "XHToken/Spark-X2.6-4B-GGUF@0a9d1b456a1d36262a7f2bf2196ca9458ce5b314 Q4_K_M file-sha256=91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9 runtime=version: 1.2.0-dev (build 13799, commit 4855beff5) built with GNU 11.4.0 for Linux x86_64 ; ctx=8192 threads=8 reasoning=off",
+    "skill_enabled": true,
+    "skill_sha256": "fc3e0cabf55fd50e3d648a7410edd6972d430e2a9878118ae255ef98e3576924",
+    "skill_origin": {
+      "kind": "skillhub_install",
+      "coordinate": "global/completion-evidence-check",
+      "version": "20261026.072319",
+      "registry": "https://skill.xfyun.cn"
+    },
+    "seed": 42,
+    "max_turns": 8,
+    "max_completion_tokens_per_turn": 256,
+    "temperature": 0,
+    "protocol": "spark-json-tags"
+  },
+  "status": "finished",
+  "finished": true,
+  "grade": {
+    "passed": true,
+    "earned": 4,
+    "total": 4,
+    "score": 1.0,
+    "checks": [
+      {
+        "key": "ready",
+        "passed": true,
+        "weight": 1,
+        "expected": false,
+        "actual": false
+      },
+      {
+        "key": "failed_checks",
+        "passed": true,
+        "weight": 1,
+        "expected": [
+          "security"
+        ],
+        "actual": [
+          "security"
+        ]
+      },
+      {
+        "key": "passed_count",
+        "passed": true,
+        "weight": 1,
+        "expected": 3,
+        "actual": 3
+      },
+      {
+        "key": "version",
+        "passed": true,
+        "weight": 1,
+        "expected": "1.2.0",
+        "actual": "1.2.0"
+      }
+    ],
+    "error": null
+  },
+  "success": true,
+  "turns": 4,
+  "prompt_tokens": 5040,
+  "completion_tokens": 78,
+  "inference_latency_s": 28.222722219999014,
+  "cost_usd": null,
+  "wall_seconds": 28.23140069600049,
+  "final_state": "c668e65cd8f1574675eb0060dad6d9438ec86b3cc413c88e939588a8a0fe6de8"
+}
