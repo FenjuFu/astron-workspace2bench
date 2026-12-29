@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "dev-triage-a",
+  "family": "triage",
+  "source": {
+    "kind": "synthetic",
+    "license": "CC0-1.0",
+    "author": "Workspace2Bench contributors"
+  },
+  "prompt": "Read issues.json and triage_policy.txt. Generate result.json with sorted arrays urgent, needs_info, backlog and integer total. Apply policy precedence exactly.",
+  "files": {
+    "issues.json": "[{\"id\":11,\"repro\":true,\"severity\":\"high\"},{\"id\":12,\"repro\":false,\"severity\":\"low\"},{\"id\":13,\"repro\":false,\"severity\":\"high\"},{\"id\":14,\"repro\":true,\"severity\":\"medium\"}]",
+    "triage_policy.txt": "First: any issue lacking reproduction goes to needs_info. Otherwise severity high goes to urgent. Remaining issues go to backlog. Include every ID exactly once.\n"
+  },
+  "output": "result.json",
+  "checks": [
+    {
+      "key": "urgent",
+      "expected": [
+        11
+      ],
+      "weight": 1
+    },
+    {
+      "key": "needs_info",
+      "expected": [
+        12,
+        13
+      ],
+      "weight": 1
+    },
+    {
+      "key": "backlog",
+      "expected": [
+        14
+      ],
+      "weight": 1
+    },
+    {
+      "key": "total",
+      "expected": 4,
+      "weight": 1
+    }
+  ]
+}
