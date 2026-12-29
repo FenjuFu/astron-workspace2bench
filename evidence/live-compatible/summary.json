@@ -1,0 +1,73 @@
+{
+  "scope": "One original synthetic release task, fixed seed; no generalization claim",
+  "protocol": "spark-json-tags",
+  "backend": "openai",
+  "verified_weights": true,
+  "all_replay_verified": true,
+  "groups": [
+    {
+      "backend": "openai",
+      "model_label": "1.7B",
+      "skill_enabled": false,
+      "runs": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_score": 0.5,
+      "provider_errors": 0,
+      "mean_turns": 8.0,
+      "mean_prompt_tokens": 3390.0,
+      "mean_completion_tokens": 223.0,
+      "mean_inference_latency_s": 15.646374160998676,
+      "mean_wall_seconds": 15.64995205499963,
+      "mean_cost_usd": null
+    },
+    {
+      "backend": "openai",
+      "model_label": "1.7B",
+      "skill_enabled": true,
+      "runs": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_score": 0.5,
+      "provider_errors": 0,
+      "mean_turns": 8.0,
+      "mean_prompt_tokens": 10944.0,
+      "mean_completion_tokens": 289.0,
+      "mean_inference_latency_s": 24.047931402999893,
+      "mean_wall_seconds": 24.052697951000482,
+      "mean_cost_usd": null
+    },
+    {
+      "backend": "openai",
+      "model_label": "4B",
+      "skill_enabled": false,
+      "runs": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_score": 1.0,
+      "provider_errors": 0,
+      "mean_turns": 4.0,
+      "mean_prompt_tokens": 1275.0,
+      "mean_completion_tokens": 77.0,
+      "mean_inference_latency_s": 17.216314227997827,
+      "mean_wall_seconds": 17.225180999999793,
+      "mean_cost_usd": null
+    },
+    {
+      "backend": "openai",
+      "model_label": "4B",
+      "skill_enabled": true,
+      "runs": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_score": 1.0,
+      "provider_errors": 0,
+      "mean_turns": 4.0,
+      "mean_prompt_tokens": 5040.0,
+      "mean_completion_tokens": 78.0,
+      "mean_inference_latency_s": 28.222722219999014,
+      "mean_wall_seconds": 28.23140069600049,
+      "mean_cost_usd": null
+    }
+  ]
+}
