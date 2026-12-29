@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "office-ledger-b",
+  "family": "ledger",
+  "source": {
+    "kind": "synthetic",
+    "license": "CC0-1.0",
+    "author": "Workspace2Bench contributors"
+  },
+  "prompt": "Read the invoice CSV and approval policy. Produce result.json with integer approved_cents, approved_count, rejected_count and sorted approved_ids. Do not alter inputs.",
+  "files": {
+    "invoices.csv": "id,amount_cents,status\nB01,440,paid\nB02,1200,paid\nB03,125,refunded\nB04,700,paid\nB05,999,pending\n",
+    "policy.txt": "Approve paid invoices with amount_cents <= 700. All other rows are rejected. Sum approved values only.\n"
+  },
+  "output": "result.json",
+  "checks": [
+    {
+      "key": "approved_cents",
+      "expected": 1140,
+      "weight": 1
+    },
+    {
+      "key": "approved_count",
+      "expected": 2,
+      "weight": 1
+    },
+    {
+      "key": "rejected_count",
+      "expected": 3,
+      "weight": 1
+    },
+    {
+      "key": "approved_ids",
+      "expected": [
+        "B01",
+        "B04"
+      ],
+      "weight": 1
+    }
+  ]
+}
