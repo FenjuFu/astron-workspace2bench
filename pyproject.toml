@@ -1,6 +1,6 @@
 [project]
 name = "astron-workspace2bench"
-version = "0.1.1"
+version = "0.2.0"
 description = "Resettable workspace tasks, transparent traces, replay and scoring for small agents"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
@@ -11,4 +11,4 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["workspace2bench"]
+py-modules = ["workspace2bench", "bench50", "integrations", "verify_evidence"]

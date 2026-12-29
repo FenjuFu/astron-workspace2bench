@@ -160,3 +160,79 @@ flowchart LR
 - [AI Hackathon Tour 2027](https://modelscope.cn/active/AIHT2027)
 
 Code: Apache-2.0. Original synthetic fixture data in tasks/: [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). External skills/models retain their own licenses. See LICENSE.
+
+---
+
+## v0.2 — 50-task expansion (2026-12-29)
+
+**Dataset:** [ModelScope · Astron Workspace2Bench](https://modelscope.cn/datasets/modelscope_mp_145758992/astron-workspace2bench) · [50 synthetic TaskSpecs](assets/tasks-v2.jsonl) · [manifest](assets/manifest-v2.json) (CC0-1.0).
+
+50 tasks, 10 families × 5 (ledger, issue triage, release, inventory, support,
+expense, data cleaning, automation, access review, content operations).
+The prior interactive tool-use pilot remains separate. The new controlled
+**snapshot-json-v1** benchmark is one model inference per task: deterministic
+harness read → Spark JSON output → harness write → deterministic grade and
+hash-chained replay. It is not autonomous agent tool use.
+
+```bash
+python bench50.py build
+python -m unittest discover -s tests -v
+python verify_evidence.py
+# Full reproduction: set LLAMA_SERVER, SPARK_17B_GGUF, SPARK_4B_GGUF
+bash scripts/run_bench50.sh
+```
+
+**200 genuine local model calls, 200 independently verified traces.** See
+[evidence/bench50](evidence/bench50/README.md) for full results and four raw
+trace packs. 4B: 7/50 → 9/50 strict pass with compact Skill; 1.7B: 2/50 → 2/50.
+Mean field scores: 1.7B 24.00% → 27.33%, 4B 40.33% → 41.17%. No
+provider errors. Strict grading and weak absolute scores are retained.
+
+**Token optimization:** original pinned public SkillHub instruction text
+(933 tokens) versus [new local compact evidence-check Skill](skills/optimized-evidence-check/SKILL.md)
+(23 tokens), 97.53% instruction-only reduction. Actual compact prompt overhead
+versus off: +24 tokens; do not conflate instruction savings with total usage.
+The original SkillHub installation and lockfile remain available for separate
+full-skill controls.
+
+### Astron Agent / Astron RPA workflow adapter (contract-tested)
+
+`integrations.py` uses the official [published workflow gateway](https://github.com/iflytek/astron-agent/blob/main/docs/guide/integration.md)
+(`POST /workflow/v1/chat/completions`, `Bearer application-key:application-secret`).
+Deploy a **published** Agent workflow with `query` input that returns the JSON
+output; for RPA use a separate published workflow containing the actual
+[Astron RPA](https://github.com/iflytek/astron-rpa) node. Each call uses a fresh
+session and stores the workflow run receipt in a replayable trace. A successful
+receipt alone does not prove RPA actions; retain node logs on the deployment.
+No credentials are committed. These routes were tested against the documented
+HTTP contract with mocks; actual gateway / Windows RPA execution is pending
+configuration of a published workflow and runtime.
+
+```bash
+# Export these securely in your own terminal, never commit them:
+# ASTRON_BASE_URL, ASTRON_API_KEY, ASTRON_API_SECRET
+# ASTRON_FLOW_ID, ASTRON_RPA_FLOW_ID
+python integrations.py astron --route agent --task office-ledger-a --out runs/agent-example
+python integrations.py astron --route rpa --task office-ledger-a --out runs/rpa-example
+```
+
+### OpenDCAI DataFlow pipeline (real integration verified)
+
+```bash
+pip install -r requirements-dataflow.txt
+python integrations.py dataflow --runs runs/bench50 --out runs/dataflow-selected.jsonl
+```
+
+The official [DataFlow](https://github.com/OpenDCAI/DataFlow) package v1.0.13
+registered `WorkspaceReplayQualityFilter` and executed using real
+`LazyFileStorage`. 200 input traces, 20 full-pass outputs, 180 excluded.
+This is a **quality-reviewed benchmark evidence export**, not a training set.
+All rows explicitly set `training_eligible=false`. The project must add
+separate licensed workflow sources, task splits and review before constructing
+training data, and never train on public evaluation answer keys.
+
+Matched 10-task-per-model full-Skill control: 20 additional real calls,
+replay-verified. Full → compact mean input tokens **1,105.4 → 195.4** (82.32%
+whole-prompt reduction). 1.7B mean score 43.33% → 27.50%; 4B 35.00% →
+37.50%. This quality tradeoff is not a universal win. See the
+[matched control results](evidence/skill-full10/summary.json).

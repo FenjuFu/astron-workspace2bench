@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "count": 50,
+  "families": {
+    "ledger": 5,
+    "triage": 5,
+    "release": 5,
+    "inventory": 5,
+    "support": 5,
+    "expense": 5,
+    "data-cleaning": 5,
+    "automation": 5,
+    "access-review": 5,
+    "content-ops": 5
+  },
+  "sha256": "de0b99990c485feef24b55ebacc65e776306dff543fd07a363e7d7899a7d8664",
+  "tasks": [
+    {
+      "id": "office-ledger-a",
+      "sha256": "66aaadcada43394d8b66e56283cf7742854df21814d955e08044f6501e072934"
+    },
+    {
+      "id": "office-ledger-b",
+      "sha256": "adba612a86505a153c5eae7cb38aeacb23255d62398239aeb8d94e0068414de3"
+    },
+    {
+      "id": "dev-triage-a",
+      "sha256": "76854cba7d89397e81c83f3acfa5df1ce498bf5ed33538cdf099cabfde3f6b2f"
+    },
+    {
+      "id": "dev-release-a",
+      "sha256": "a4c0ac96fa5e67a4ad5fa28ceb2bb7d806657e57ad71dfef7b0b2050684a1fa1"
+    },
+    {
+      "id": "ledger-v2-0",
+      "sha256": "8d19c569c391956f043234b5cd8028684f272ed3f225f2ab6f4cfc8104d17c4e"
+    },
+    {
+      "id": "ledger-v2-1",
+      "sha256": "81aef050a274b5cb20c4d643fc2eab29c86cbe6512466f93bbc1b7a50d5cf259"
+    },
+    {
+      "id": "ledger-v2-2",
+      "sha256": "21f095a362e27c914f7dbe67153f7187afd49acbd6e3a90d96578ab347dac373"
+    },
+    {
+      "id": "triage-v2-0",
+      "sha256": "7031ace3dd6d9024eb1a1c5adf0090b1109cac913ab859b13bb916bc9c8d082e"
+    },
+    {
+      "id": "release-v2-0",
+      "sha256": "27876ecd188aa69bd18a1bfd8997c6cc30286699f281956151700b6590a3690c"
+    },
+    {
+      "id": "triage-v2-1",
+      "sha256": "87293a644073b8ad2879233f7502c96e85f94da78e6b45419574c6e92d22e688"
+    },
+    {
+      "id": "release-v2-1",
+      "sha256": "606a6c25c3b894796f10ed55ad76c076365995dc4a4ccdc9182de63ef3b32b17"
+    },
+    {
+      "id": "triage-v2-2",
+      "sha256": "ad9c34c51f8457ea6af0843dab62922b2e3e8578ff2171e853196b5cb2151fab"
+    },
+    {
+      "id": "release-v2-2",
+      "sha256": "281d2fc7386b912aebbe3e125eb7411dc05c9d7e564e9bddc93c776aa80a7e2e"
+    },
+    {
+      "id": "triage-v2-3",
+      "sha256": "9e6e8a2c7fb38d8922f6e7699cefb7254faf33ecc1a881da4c90a92fa7e48e2f"
+    },
+    {
+      "id": "release-v2-3",
+      "sha256": "3bfdfe313fb935e2e6c9a9300c8de689284d73afedb473a859f23bd5e043fcaa"
+    },
+    {
+      "id": "inventory-0",
+      "sha256": "1286a9ef3bf101f094d8724f993776dcac501b368cfa1bcfaec0afa81edd28a7"
+    },
+    {
+      "id": "sla-0",
+      "sha256": "fd113b3e601d58f101e79da74adb70b71a8f15d8b46e300b56bdd2513ec797c1"
+    },
+    {
+      "id": "expense-0",
+      "sha256": "1b2e1976eedc6b2dec0c1c7489c7cdd24634831f3e6bb46859d5852aee63e619"
+    },
+    {
+      "id": "dedup-0",
+      "sha256": "24b00f648776b19acdc7446ff3a60c9f16bb19c1f92186c09090f24ab19bb3e4"
+    },
+    {
+      "id": "retry-0",
+      "sha256": "ce40a693f20a70ee939ee731d527a444ff3db7b2b2f994d359f977e32e45eb0c"
+    },
+    {
+      "id": "access-0",
+      "sha256": "11ef8422e298eeb20719a586825e5563ef9210d329cb8f63f8430230ede5f7a4"
+    },
+    {
+      "id": "publish-0",
+      "sha256": "24c238ea553e46fe3bd43499bf58c296629af70ddb1d48e610902328aa92c5e1"
+    },
+    {
+      "id": "inventory-1",
+      "sha256": "5c8c08ddc64a12cf18b35f909636f53eb5dfda5411aa2b696f7d78488c69ca6e"
+    },
+    {
+      "id": "sla-1",
+      "sha256": "45a8eb8db00efbc310c13164aff29bffb81e23650bb310c619bc226dc96b6ef1"
+    },
+    {
+      "id": "expense-1",
+      "sha256": "4905579e0439785818151524b0f6c857109ed3313f82f909072abdcef5bf3102"
+    },
+    {
+      "id": "dedup-1",
+      "sha256": "7c1ec9a264e6ca16d218430a832d05b5cdbe9d6a7d79b41bc281894bc45d8398"
+    },
+    {
+      "id": "retry-1",
+      "sha256": "8af6db353967aaba7664dc07ca03eafecc2849a840d46a28a9fe32299427849d"
+    },
+    {
+      "id": "access-1",
+      "sha256": "682eca9fb35fd51d4639c67db594a9141b5eec3436490e4cf58eeeac61c4eabb"
+    },
+    {
+      "id": "publish-1",
+      "sha256": "afa9aad070a30bee77d414269c8914c836cad46961e24d4dcf2bdef5db9ead68"
+    },
+    {
+      "id": "inventory-2",
+      "sha256": "2aec33b840493679b860a3b3a078ed9b674015ade2ff8faef57c4f5b7d0e3769"
+    },
+    {
+      "id": "sla-2",
+      "sha256": "649ecaf296c405bbac92d8fc51c311868b05aced929ff2c7bad7385360b56f23"
+    },
+    {
+      "id": "expense-2",
+      "sha256": "e77aa92a0ab7ea3f1141d6d3ade37ba12f57e3b490a942e67573eb4553aed3d9"
+    },
+    {
+      "id": "dedup-2",
+      "sha256": "60913babfe57e42c8537c830fd701cbff719c6471f6a3c6b3c5bb866a3d380de"
+    },
+    {
+      "id": "retry-2",
+      "sha256": "d48823198a51958557978df305c020cbb0933b02d0b972ffae699bfe595d9cb4"
+    },
+    {
+      "id": "access-2",
+      "sha256": "6695395eaa23976590a3118a486eabeb736e46cf9b479b50ed20e743d9b178dd"
+    },
+    {
+      "id": "publish-2",
+      "sha256": "d203fb6ce667f0a8071583850268ee7d1888775bfa7d46719ec5b4ec39e959ba"
+    },
+    {
+      "id": "inventory-3",
+      "sha256": "1b6abb57ab87b96375cf23adf9e02df60d53d9069beb3e9392b789eb20e3ff12"
+    },
+    {
+      "id": "sla-3",
+      "sha256": "6d8d15e76022aa929c1da508176af7107f62602f1cc3ec021f7ddf89b26da02b"
+    },
+    {
+      "id": "expense-3",
+      "sha256": "7dd17be5acd8132be5447781bebaec149ee8037b41bc840f639e18783affbed9"
+    },
+    {
+      "id": "dedup-3",
+      "sha256": "81eb7d7d4dbb8e039ad8c92eb4c0d948eac2aa81bb7f60e0f6ba25e360ef18f4"
+    },
+    {
+      "id": "retry-3",
+      "sha256": "8dd9f525e65f898603a2276b46e5ce9e56f72465da450334782d1a8e45dd2e8f"
+    },
+    {
+      "id": "access-3",
+      "sha256": "b5e2aeb6d5b04b6fc117a9fc7c5a85f79d05571421b944c57e0b7e41eb049d6c"
+    },
+    {
+      "id": "publish-3",
+      "sha256": "367868913b4ec4e6e1f5102db52bba9cc24a7d8592b08bdfc897089eff4f9e88"
+    },
+    {
+      "id": "inventory-4",
+      "sha256": "04a200fe5b65d37476e527ba4441be69433f469601dfbfd6cf50a4e861b88f48"
+    },
+    {
+      "id": "sla-4",
+      "sha256": "f876d87287a50ba53435be7153ea1942959890c91533d8742cc62220a313dc6d"
+    },
+    {
+      "id": "expense-4",
+      "sha256": "f79dc37cd91504c621505ff8b26327ef5c26dcc47beb22274c6f3b8a43b461d9"
+    },
+    {
+      "id": "dedup-4",
+      "sha256": "21668e0cd841af7d35f48fa2146b39978ce40a5e475690159812869be4f22b62"
+    },
+    {
+      "id": "retry-4",
+      "sha256": "2b671325b3a4d871194ff13e0c1a3729f044741ec21e650a2709edea35405b57"
+    },
+    {
+      "id": "access-4",
+      "sha256": "c95a20e624172a0597b29989962c1ff692d9b6a73b1001104716bd3f3345f9d3"
+    },
+    {
+      "id": "publish-4",
+      "sha256": "96f49eb268be3393069640c65bd4439c62b93d2b8430cfed3f747a30d4acd995"
+    }
+  ]
+}

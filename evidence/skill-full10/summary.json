@@ -1,0 +1,78 @@
+{
+  "scope": "first task from each family; 20 additional real full-skill runs matched to 40 primary runs",
+  "task_ids": [
+    "access-0",
+    "dedup-0",
+    "dev-release-a",
+    "dev-triage-a",
+    "expense-0",
+    "inventory-0",
+    "office-ledger-a",
+    "publish-0",
+    "retry-0",
+    "sla-0"
+  ],
+  "additional_replay_verified": 20,
+  "groups": [
+    {
+      "model": "1.7B",
+      "condition": "compact",
+      "runs": 10,
+      "successes": 0,
+      "mean_score": 0.275,
+      "mean_prompt_tokens": 195.4,
+      "mean_completion_tokens": 40.0,
+      "mean_latency_s": 9.515073220399973
+    },
+    {
+      "model": "1.7B",
+      "condition": "full",
+      "runs": 10,
+      "successes": 1,
+      "mean_score": 0.4333333333333333,
+      "mean_prompt_tokens": 1105.4,
+      "mean_completion_tokens": 37.9,
+      "mean_latency_s": 24.426110586300002
+    },
+    {
+      "model": "1.7B",
+      "condition": "off",
+      "runs": 10,
+      "successes": 0,
+      "mean_score": 0.24166666666666664,
+      "mean_prompt_tokens": 171.4,
+      "mean_completion_tokens": 46.2,
+      "mean_latency_s": 10.951507790099821
+    },
+    {
+      "model": "4B",
+      "condition": "compact",
+      "runs": 10,
+      "successes": 1,
+      "mean_score": 0.375,
+      "mean_prompt_tokens": 195.4,
+      "mean_completion_tokens": 35.6,
+      "mean_latency_s": 17.908930194100048
+    },
+    {
+      "model": "4B",
+      "condition": "full",
+      "runs": 10,
+      "successes": 1,
+      "mean_score": 0.35,
+      "mean_prompt_tokens": 1105.4,
+      "mean_completion_tokens": 38.0,
+      "mean_latency_s": 62.48469860900004
+    },
+    {
+      "model": "4B",
+      "condition": "off",
+      "runs": 10,
+      "successes": 1,
+      "mean_score": 0.4166666666666667,
+      "mean_prompt_tokens": 171.4,
+      "mean_completion_tokens": 34.8,
+      "mean_latency_s": 16.723676812199937
+    }
+  ]
+}

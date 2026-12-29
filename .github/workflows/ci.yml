@@ -13,6 +13,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - run: python verify_evidence.py
       - run: python workspace2bench.py build --out /tmp/workspace2bench-tasks
       - run: python workspace2bench.py eval --tasks /tmp/workspace2bench-tasks --backend scripted --out runs/ci
       - uses: actions/upload-artifact@v4
