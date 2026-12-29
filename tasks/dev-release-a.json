@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "dev-release-a",
+  "family": "release",
+  "source": {
+    "kind": "synthetic",
+    "license": "CC0-1.0",
+    "author": "Workspace2Bench contributors"
+  },
+  "prompt": "Review build.json and release_policy.txt. Write result.json with boolean ready, sorted failed_checks, integer passed_count and string version. Do not modify inputs.",
+  "files": {
+    "build.json": "{\"checks\":{\"docs\":\"pass\",\"license\":\"pass\",\"security\":\"fail\",\"tests\":\"pass\"},\"version\":\"1.2.0\"}",
+    "release_policy.txt": "Ready only if all listed checks pass. failed_checks contains non-pass check names; passed_count counts pass checks. Copy the version verbatim.\n"
+  },
+  "output": "result.json",
+  "checks": [
+    {
+      "key": "ready",
+      "expected": false,
+      "weight": 1
+    },
+    {
+      "key": "failed_checks",
+      "expected": [
+        "security"
+      ],
+      "weight": 1
+    },
+    {
+      "key": "passed_count",
+      "expected": 3,
+      "weight": 1
+    },
+    {
+      "key": "version",
+      "expected": "1.2.0",
+      "weight": 1
+    }
+  ]
+}
