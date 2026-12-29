@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "tasks": [
+    {
+      "id": "office-ledger-a",
+      "family": "ledger",
+      "sha256": "66aaadcada43394d8b66e56283cf7742854df21814d955e08044f6501e072934"
+    },
+    {
+      "id": "office-ledger-b",
+      "family": "ledger",
+      "sha256": "adba612a86505a153c5eae7cb38aeacb23255d62398239aeb8d94e0068414de3"
+    },
+    {
+      "id": "dev-triage-a",
+      "family": "triage",
+      "sha256": "76854cba7d89397e81c83f3acfa5df1ce498bf5ed33538cdf099cabfde3f6b2f"
+    },
+    {
+      "id": "dev-release-a",
+      "family": "release",
+      "sha256": "a4c0ac96fa5e67a4ad5fa28ceb2bb7d806657e57ad71dfef7b0b2050684a1fa1"
+    }
+  ],
+  "split_note": "synthetic smoke fixtures only; not an independent model generalization benchmark"
+}
