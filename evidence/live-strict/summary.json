@@ -1,0 +1,73 @@
+{
+  "scope": "One original synthetic ledger task, fixed seed; no generalization claim",
+  "protocol": "json",
+  "backend": "openai",
+  "verified_weights": true,
+  "all_replay_verified": true,
+  "groups": [
+    {
+      "backend": "openai",
+      "model_label": "1.7B",
+      "skill_enabled": false,
+      "runs": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_score": 0.75,
+      "provider_errors": 0,
+      "mean_turns": 8.0,
+      "mean_prompt_tokens": 3155.0,
+      "mean_completion_tokens": 182.0,
+      "mean_inference_latency_s": 26.752864122001483,
+      "mean_wall_seconds": 26.758839778999572,
+      "mean_cost_usd": null
+    },
+    {
+      "backend": "openai",
+      "model_label": "1.7B",
+      "skill_enabled": true,
+      "runs": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_score": 0.0,
+      "provider_errors": 0,
+      "mean_turns": 8.0,
+      "mean_prompt_tokens": 10242.0,
+      "mean_completion_tokens": 51.0,
+      "mean_inference_latency_s": 16.5282113939993,
+      "mean_wall_seconds": 16.534940263999488,
+      "mean_cost_usd": null
+    },
+    {
+      "backend": "openai",
+      "model_label": "4B",
+      "skill_enabled": false,
+      "runs": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_score": 0.75,
+      "provider_errors": 0,
+      "mean_turns": 5.0,
+      "mean_prompt_tokens": 1535.0,
+      "mean_completion_tokens": 94.0,
+      "mean_inference_latency_s": 20.34410380299869,
+      "mean_wall_seconds": 20.348182484000063,
+      "mean_cost_usd": null
+    },
+    {
+      "backend": "openai",
+      "model_label": "4B",
+      "skill_enabled": true,
+      "runs": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_score": 0.75,
+      "provider_errors": 0,
+      "mean_turns": 5.0,
+      "mean_prompt_tokens": 6240.0,
+      "mean_completion_tokens": 94.0,
+      "mean_inference_latency_s": 32.6935487289993,
+      "mean_wall_seconds": 32.70005589700031,
+      "mean_cost_usd": null
+    }
+  ]
+}
