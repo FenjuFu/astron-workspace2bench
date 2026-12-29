@@ -1,0 +1,74 @@
+{
+  "header": {
+    "schema": 1,
+    "version": "0.1.0",
+    "task_id": "office-ledger-a",
+    "task_sha256": "66aaadcada43394d8b66e56283cf7742854df21814d955e08044f6501e072934",
+    "family": "ledger",
+    "initial_state": "977f25c7dd33577c995e77320eb753b49590febf4482f9553196b50d16b06b3b",
+    "backend": "openai",
+    "model_label": "1.7B",
+    "model_id": "XHToken/Spark-X2.6-1.7B",
+    "model_revision": "XHToken/Spark-X2.6-1.7B-GGUF@547ea7e236a6021ff027eab8e393f1bc38b6de81 Q4_K_M sha256=7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7 llama.cpp b13799 CPU ctx=8192 threads=8 reasoning=off",
+    "skill_enabled": false,
+    "skill_sha256": null,
+    "skill_origin": null,
+    "seed": 42,
+    "max_turns": 8,
+    "max_completion_tokens_per_turn": 256,
+    "temperature": 0
+  },
+  "status": "turn_limit",
+  "finished": false,
+  "grade": {
+    "passed": false,
+    "earned": 3,
+    "total": 4,
+    "score": 0.75,
+    "checks": [
+      {
+        "key": "approved_cents",
+        "passed": false,
+        "weight": 1,
+        "expected": 2000,
+        "actual": 2150
+      },
+      {
+        "key": "approved_count",
+        "passed": true,
+        "weight": 1,
+        "expected": 2,
+        "actual": 2
+      },
+      {
+        "key": "rejected_count",
+        "passed": true,
+        "weight": 1,
+        "expected": 3,
+        "actual": 3
+      },
+      {
+        "key": "approved_ids",
+        "passed": true,
+        "weight": 1,
+        "expected": [
+          "A01",
+          "A03"
+        ],
+        "actual": [
+          "A01",
+          "A03"
+        ]
+      }
+    ],
+    "error": null
+  },
+  "success": false,
+  "turns": 8,
+  "prompt_tokens": 3155,
+  "completion_tokens": 182,
+  "inference_latency_s": 26.752864122001483,
+  "cost_usd": null,
+  "wall_seconds": 26.758839778999572,
+  "final_state": "dfc6e239c462d45dea9d418c04ce07da61c89be88f69aaf5e012cc067840e275"
+}
