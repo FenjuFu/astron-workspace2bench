@@ -13,7 +13,7 @@ An independent MVP for ModelScope AI Hackathon Tour 2027, topic 8.1. It is a res
 - SkillHub CLI integration: install an exact remote version into a custom project directory, pin SHA-256, inject only the reviewed SKILL.md text (never execute third-party scripts).
 - Record actual provider token usage, model response identity, inference latency, wall latency and optional operator-supplied USD prices.
 
-**Evidence:** `evidence/scripted-smoke-summary.json` is a 16-run deterministic integration smoke test, **not model performance**. The locked SkillHub package was installed from the live registry. The scripted solver ignores skill instructions and emits no token/cost data; the 100% score only validates the plumbing. The small tasks are synthetic, not a held-out scientific benchmark.
+**Evidence:** `evidence/scripted-smoke-summary.json` is a 16-run deterministic integration smoke test, **not model performance**. The locked SkillHub package was installed from the live registry. The scripted solver ignores skill instructions and emits no token/cost data; the 100% score only validates the plumbing. The small tasks are synthetic, not a held-out scientific benchmark. Initial live-model pilot evidence is separately labeled under `evidence/live-strict/`.
 
 ## Quick start — no API key, offline smoke test
 
@@ -69,7 +69,36 @@ If hosting one model at a time, use `--only-model 1.7B` or `--only-model 4B` and
 
 Optional: `--prompt-price` and `--output-price` are USD per million tokens. Missing provider usage/pricing yields null rather than guessed values. Local inference cost is not automatically computed.
 
-The adapter exchanges strict JSON text actions, **not** native function calls; model may fail if it emits unsupported action syntax. It requires an endpoint accepting the common OpenAI fields (model, messages, temperature, max_tokens, seed, stream). Some servers ignore seed or use incompatible response shapes; document these conditions. Skill on/off uses identical budgets. Inputs and SKILL.md content go to the model endpoint, so use a local server for confidential data, or only explicitly authorized material.
+The default adapter exchanges strict JSON text actions, **not** API-native function calls. The optional `--protocol spark-json-tags` parser also accepts one bounded Spark-style textual tool tag (with the same tool restrictions); record this as a separate harness treatment. Model may still fail if it emits unsupported syntax. It requires an endpoint accepting the common OpenAI fields (model, messages, temperature, max_tokens, seed, stream). Some servers ignore seed or use incompatible response shapes; document these conditions. Skill on/off uses identical budgets. Inputs and SKILL.md content go to the model endpoint, so use a local server for confidential data, or only explicitly authorized material.
+
+### Local CPU pilot (verified model weights)
+
+Official GGUF checkpoints used in initial evidence:
+- [Spark-X2.6-1.7B Q4_K_M @ 547ea7e](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/tree/547ea7e236a6021ff027eab8e393f1bc38b6de81), SHA-256 `7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7`
+- [Spark-X2.6-4B Q4_K_M @ 0a9d1b4](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/tree/0a9d1b456a1d36262a7f2bf2196ca9458ce5b314), SHA-256 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`
+
+The tested runtime was [llama.cpp b13799](https://github.com/ggml-org/llama.cpp/releases/tag/b13799), CPU-only on AMD EPYC, 8 threads, context 8192, one slot, reasoning off. Both GGUF file checksums matched the repository LFS object SHA-256. Download these exact weights and the official runtime separately, then use:
+
+```bash
+LLAMA_SERVER=/path/to/llama-server \
+SPARK_17_GGUF=/path/to/Spark-X2.6-1.7B-Q4_K_M.gguf \
+SPARK_4_GGUF=/path/to/Spark-X2.6-4B-Q4_K_M.gguf \
+TASK_ID=office-ledger-a PROTOCOL=json \
+bash scripts/run-local-pilot.sh
+```
+
+This helper rejects checksum mismatches. Use `TASK_ID=dev-release-a PROTOCOL=spark-json-tags` for the separate compatibility pilot.
+
+**Real strict pilot**: see [evidence/live-strict/summary.csv](evidence/live-strict/summary.csv) and four raw trace/result pairs in that directory. On one synthetic ledger task, 1.7B scored 0.75 without the skill and 0 with it; 4B scored 0.75 both ways. All runs replayed; no run reached full success. This is evidence of the measurement pipeline, not a model/SkillHub capability verdict. **Second, separate real pilot:** on the synthetic release task with the optional Spark-tag parser, both 4B arms scored 1.0 and finished, while both 1.7B arms scored 0.5 and reached the turn limit. See [pilot report](evidence/REPORT.md), [strict ledger summary](evidence/live-strict/summary.csv), [compatible release summary](evidence/live-compatible/summary.csv) and [eight observed trajectories](evidence/observed-trajectories.jsonl). The long generic skill increased input tokens and one run emitted unsupported Spark-native tags; the later bounded parser is a response to the harness compatibility issue, not a retroactive modification of the recorded run.
+
+## Dataset export
+
+```bash
+python workspace2bench.py export-dataset --tasks tasks --traces evidence/live-strict \
+  --out runs/strict-eval-dataset.jsonl --include-failures
+```
+
+Exports only independently replay-verified observed actions and feedback, with source identity, real/scripted backend, score and outcome. By default it excludes failed runs; `--include-failures` retains negative examples for evaluation. Never exports grader reference keys. Even successful real traces are only candidates for training review: all rows set `training_eligible=false` pending source separation, authorization and manual quality audit.
 
 ## Task construction and scoring
 
