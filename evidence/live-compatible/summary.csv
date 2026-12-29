@@ -1,0 +1,5 @@
+backend,model_label,skill_enabled,runs,successes,success_rate,mean_score,provider_errors,mean_turns,mean_prompt_tokens,mean_completion_tokens,mean_inference_latency_s,mean_wall_seconds,mean_cost_usd
+openai,1.7B,False,1,0,0.0,0.5,0,8.0,3390.0,223.0,15.646374160998676,15.64995205499963,
+openai,1.7B,True,1,0,0.0,0.5,0,8.0,10944.0,289.0,24.047931402999893,24.052697951000482,
+openai,4B,False,1,1,1.0,1.0,0,4.0,1275.0,77.0,17.216314227997827,17.225180999999793,
+openai,4B,True,1,1,1.0,1.0,0,4.0,5040.0,78.0,28.222722219999014,28.23140069600049,
