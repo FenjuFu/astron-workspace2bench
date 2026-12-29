@@ -1,0 +1,73 @@
+{
+  "header": {
+    "schema": 1,
+    "version": "0.1.1",
+    "task_id": "dev-release-a",
+    "task_sha256": "a4c0ac96fa5e67a4ad5fa28ceb2bb7d806657e57ad71dfef7b0b2050684a1fa1",
+    "family": "release",
+    "initial_state": "b156307783011cc4c612c9f2b64064ea1583f211ef1111c14f4a76c38b0293c7",
+    "backend": "openai",
+    "model_label": "4B",
+    "model_id": "XHToken/Spark-X2.6-4B",
+    "model_revision": "XHToken/Spark-X2.6-4B-GGUF@0a9d1b456a1d36262a7f2bf2196ca9458ce5b314 Q4_K_M file-sha256=91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9 runtime=version: 1.2.0-dev (build 13799, commit 4855beff5) built with GNU 11.4.0 for Linux x86_64 ; ctx=8192 threads=8 reasoning=off",
+    "skill_enabled": false,
+    "skill_sha256": null,
+    "skill_origin": null,
+    "seed": 42,
+    "max_turns": 8,
+    "max_completion_tokens_per_turn": 256,
+    "temperature": 0,
+    "protocol": "spark-json-tags"
+  },
+  "status": "finished",
+  "finished": true,
+  "grade": {
+    "passed": true,
+    "earned": 4,
+    "total": 4,
+    "score": 1.0,
+    "checks": [
+      {
+        "key": "ready",
+        "passed": true,
+        "weight": 1,
+        "expected": false,
+        "actual": false
+      },
+      {
+        "key": "failed_checks",
+        "passed": true,
+        "weight": 1,
+        "expected": [
+          "security"
+        ],
+        "actual": [
+          "security"
+        ]
+      },
+      {
+        "key": "passed_count",
+        "passed": true,
+        "weight": 1,
+        "expected": 3,
+        "actual": 3
+      },
+      {
+        "key": "version",
+        "passed": true,
+        "weight": 1,
+        "expected": "1.2.0",
+        "actual": "1.2.0"
+      }
+    ],
+    "error": null
+  },
+  "success": true,
+  "turns": 4,
+  "prompt_tokens": 1275,
+  "completion_tokens": 77,
+  "inference_latency_s": 17.216314227997827,
+  "cost_usd": null,
+  "wall_seconds": 17.225180999999793,
+  "final_state": "5ca669620e4f6265e01b967419cb43a6d274cafbf226d65a960ca8cecf5ec480"
+}
